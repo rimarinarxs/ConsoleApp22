@@ -31,15 +31,117 @@
                 new Customer("Петрова Анна Сергеевна", "+7 901 444 55 66", "Казань, ул.Победы, д.25"),
                 new Customer("Сидоров Максим Олегович", "+7 902 777 88 99", "Тюмень, ул.Мира, д.7")
             };
-            
+
+            int choice;
+            do
+            {
+                Console.WriteLine(" ----- Система управления автосалоном ----- ");
+                Console.WriteLine("1. Показать автомобили");
+                Console.WriteLine("2. Показать грузовики");
+                Console.WriteLine("3. Показать мотоциклы");
+                Console.WriteLine("4. Показать список покупателей");
+                Console.WriteLine("5. Показать всю информацию");
+                Console.WriteLine("0. Выход");
+                Console.WriteLine(" ");
+                Console.WriteLine("Выберите пункт меню:");
+
+                choice = Convert.ToInt32(Console.ReadLine());
+
+                Console.WriteLine();
+
+                if (choice == 1)
+                {
+                    PrintCars(cars);
+                }
+                else if (choice == 2)
+                {
+                    PrintTrucks(trucks);
+                }
+                else if (choice == 3)
+                {
+                    PrintMotorcycles(motorcycles);
+                }
+                else if (choice == 4)
+                {
+                    PrintCustomers(customers);
+                }
+                else if (choice == 5)
+                {
+                    PrintCars(cars);
+                    PrintTrucks(trucks);
+                    PrintMotorcycles(motorcycles);
+                    PrintCustomers(customers);
+                }
+                else if (choice == 0)
+                {
+                    Console.WriteLine("Программа завершена.");
+                }
+                else
+                {
+                    Console.WriteLine("Ошибка: такого пункта меню нет.");
+                }
+
+                Console.WriteLine();
+
+            } while (choice != 0);
         }
 
-        static void PrintAboutCar(Car car)
+        static void PrintCars(Car[] cars)
         {
-            car.PrintCarInfo();
+            Console.WriteLine("========== АВТОМОБИЛИ ==========");
+            Console.WriteLine();
+
+            for (int i = 0; i < cars.Length; i++)
+            {
+                Console.WriteLine($"Автомобиль №{i + 1}");
+                cars[i].PrintCarInfo();
+            }
         }
 
+        static void PrintTrucks(Truck[] trucks)
+        {
+            Console.WriteLine("========== ГРУЗОВИКИ ==========");
+            Console.WriteLine();
+
+            for (int i = 0; i < trucks.Length; i++)
+            {
+                Console.WriteLine($"Грузовик №{i + 1}");
+                trucks[i].PrintTruckInfo();
+            }
+        }
+
+        static void PrintMotorcycles(Motorcycle[] motorcycles)
+        {
+            Console.WriteLine("========== МОТОЦИКЛЫ ==========");
+            Console.WriteLine();
+
+            for (int i = 0; i < motorcycles.Length; i++)
+            {
+                Console.WriteLine($"Мотоцикл {i + 1}");
+                motorcycles[i].PrintMotorcycleInfo();
+            }
+        }
+
+        static void PrintCustomers(Customer[] customers)
+        {
+            Console.WriteLine("========== ПОКУПАТЕЛИ ==========");
+            Console.WriteLine();
+
+            for (int i = 0; i < customers.Length; i++)
+            {
+                Console.WriteLine($"Покупатель №{i + 1}");
+                customers[i].PrintCustomerInfo();
+            }
+        }
 
     }
-    
+
+
+
+
+
+
+
 }
+    
+
